@@ -1,4 +1,4 @@
-Script de Backup Automatizado com Zstandard e Notificações via Telegram
+# Script de Backup Automatizado com Zstandard e Notificações via Telegram
 Este é um script Bash robusto para automatizar o backup de diretórios e bancos de dados MariaDB/MySQL. Ele utiliza compressão Zstandard de alta performance, realiza verificação de integridade, implementa políticas de retenção e envia relatórios detalhados de status (início, sucesso, erro) via Telegram.
 
 Funcionalidades Principais
@@ -40,10 +40,8 @@ Coloque o script bk_runtime.sh em um diretório de sua escolha (ex: /opt/backup_
 Crie o arquivo de configuração .env:
 No mesmo diretório do script, crie um arquivo chamado .env. Use o template abaixo como base e preencha com suas informações.
 
-Ini, TOML
-
 # .env - Arquivo de Configuração para o Script de Backup
-
+```env
 # --- AMBIENTE ---
 # Diretório base onde os backups serão armazenados.
 BACKUP_BASE="/mnt/SLAVE1/BACKUPS"
@@ -99,32 +97,31 @@ DATABASES=(
 DB_CONTAINER_NAME="mariadb"
 DB_USER="seu_usuario_do_banco"
 DB_PASSWORD="sua_senha_do_banco"
+```
+
 Dê permissão de execução ao script:
-
-Bash
-
+```sh
 chmod +x bk_runtime.sh
+```
+
 Uso
 Execução Manual
 Você pode executar o script manualmente para testar suas configurações. Pode ser necessário usar sudo se o script precisar de permissões elevadas para ler diretórios ou escrever no arquivo de log (/var/log).
-
-Bash
-
+```sh
 sudo ./bk_runtime.sh
+```
 Agendamento com Cron
 A forma de uso principal é através de um agendamento cron para que os backups rodem automaticamente.
 
 Abra o editor de crontab:
-
-Bash
-
+```sh
 sudo crontab -e
+```
 Adicione uma linha para agendar a execução do script. O exemplo abaixo executa o backup todos os dias às 02:00 da manhã. Lembre-se de usar o caminho completo para o script.
-
-Snippet de código
 
 # Executa o script de backup todos os dias às 2h da manhã
 0 2 * * * /caminho/completo/para/o/script/bk_runtime.sh
+
 Exemplo de caminho completo: /opt/backup_script/bk_runtime.sh
 
 Gerenciamento de Logs
